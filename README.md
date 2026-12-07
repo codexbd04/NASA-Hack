@@ -1,14 +1,15 @@
 # NASA Hack
 
-A cinematic terminal visual deck and multi-module telemetry display built with Python for Termux and Linux terminals.
+A cinematic terminal visual deck and multi-module telemetry display built with Python for Termux and Linux environments.
 
-## Features
-- **12 Animated Modules (`01`–`12`):** Hex Bus, Net Radar, Xeno Link, Cipher, Relay Net, Pulse Wave, Sys Core, Firewall, DNS Trace, Mem Map, Uplink, and Kernel monitors.
-- **Single Module Focus & Restore:** Enter `01`–`12` and press `Enter` to focus on one box, or enter `00` and press `Enter` to show all 12 boxes.
-- **Live Controls:** Switch branches (`branch`), cycle color themes (`theme`), or exit (`exit`).
-- **Clean Layout:** Sharp low-profile borders designed to keep alignment consistent across terminal sizes.
+## Key Features
+- **12 Live Animated Modules (`01`–`12`):** Hex Bus, Net Radar, Xeno Link, Cipher, Relay Net, Pulse Wave, Sys Core, Firewall, DNS Trace, Mem Map, Uplink, and Kernel monitors.
+- **Single Box Preview & Restore:** Focus on a single module with `01`–`12` + `Enter`, or bring back all 12 boxes with `00` + `Enter`.
+- **Dynamic Controls:** Switch active branches (`branch`), cycle color themes or rainbow mode (`theme`), and exit cleanly (`exit`).
+- **Responsive Box Layout:** Sharp borders fitted to stay aligned across terminal widths.
 
-## Usage
-
+## Quick Setup & Run
 ```bash
+git clone https://github.com/codex1971/NASA-Hack.git 
+cd NASA-Hack
 python nasa_hack.py
