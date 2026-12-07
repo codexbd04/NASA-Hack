@@ -34,14 +34,14 @@ RAINBOW = [
 HEX_POOL = "0123456789ABCDEF"
 ALIEN_POOL = "◈◇⟐⟑⟡⟜⟝⟞⟟✦✧✶✷⌖⌬"
 WAVE_POOL = "▁▂▃▄▅▆▇█"
-BRANCHES = ["main", "orbit-net", "deep-link", "mission-ctl", "sat-relay", "telemetry"]
+BRANCHES = ["main", "net-sec", "xeno-link", "root-core", "cipher-ops", "onion-gw"]
 
 MODULES = [
     {"num": 1,  "code": "01", "logo": "[#]", "title": "HEX BUS",     "task": "LIVE RAM STREAM"},
     {"num": 2,  "code": "02", "logo": "[~]", "title": "NET RADAR",   "task": "PORT & NODE SCAN"},
-    {"num": 3,  "code": "03", "logo": "[◈]", "title": "XENO LINK",   "task": "SIGNAL GLYPH SYNC"},
+    {"num": 3,  "code": "03", "logo": "[◈]", "title": "XENO LINK",   "task": "ALIEN GLYPH SYNC"},
     {"num": 4,  "code": "04", "logo": "[*]", "title": "CIPHER",      "task": "KEY DECRYPT LOOP"},
-    {"num": 5,  "code": "05", "logo": "[>]", "title": "RELAY NET",   "task": "RELAY TUNNELING"},
+    {"num": 5,  "code": "05", "logo": "[>]", "title": "ONION NET",   "task": "RELAY TUNNELING"},
     {"num": 6,  "code": "06", "logo": "[=]", "title": "PULSE WAVE",  "task": "SIGNAL SPECTRUM"},
     {"num": 7,  "code": "07", "logo": "[+]", "title": "SYS CORE",    "task": "CPU & THREAD LOAD"},
     {"num": 8,  "code": "08", "logo": "[!]", "title": "FIREWALL",    "task": "PACKET GUARDING"},
@@ -153,7 +153,7 @@ def build_module_anim(mod_idx, inner_w, body_h, tick, col_main):
             plain = fit_plain(f"{guard} {pkt} [{verdict}]", inner_w)
 
         elif mod_idx == 8:
-            dom = ["ns1.net", "cdn.io", "sat.org", "cmd.gov"][(r + tick // 3) % 4]
+            dom = ["ns1.bd", "cdn.io", "net.org", "sys.gov"][(r + tick // 3) % 4]
             ms = 4 + ((r * 13 + tick * 5) % 85)
             plain = fit_plain(f"QRY {dom} -> {ms}ms", inner_w)
 
@@ -224,7 +224,7 @@ def build_module_box(mod, mod_idx, w_total, h_total, col_main, tick, focused):
     return lines[:h_total]
 
 
-def build_center_console_box(w_total, h_total, cmd_buf, branch_idx, preview_mod, color_shift, rainbow_mode, tick):
+def build_center_nethunter_box(w_total, h_total, cmd_buf, branch_idx, preview_mod, color_shift, rainbow_mode, tick):
     inner_w = max(8, w_total - 2)
     c1 = get_box_color(0, color_shift, rainbow_mode, tick)
     c2 = get_box_color(1, color_shift, rainbow_mode, tick)
@@ -242,15 +242,15 @@ def build_center_console_box(w_total, h_total, cmd_buf, branch_idx, preview_mod,
         )
 
     banners = [
-        "<< NASA Hack >>",
-        "[#] NASA Hack [#]",
-        "◈ NASA Hack ◈",
-        "** NASA Hack **",
+        "<< Codex BD >>",
+        "[#] Codex BD [#]",
+        "◈ Codex BD ◈",
+        "** Codex BD **",
     ]
     raw_banner = banners[(tick // 4) % len(banners)]
     banner_p = raw_banner[:inner_w].center(inner_w)
 
-    sub_raw = f"[{preview_mod['code']}] NASA Hack" if preview_mod is not None else "NASA Hack"
+    sub_raw = f"[{preview_mod['code']}] Codex BD" if preview_mod is not None else "Codex BD"
     sub_p = sub_raw[:inner_w].center(inner_w)
 
     lines = [
@@ -286,8 +286,9 @@ def build_center_console_box(w_total, h_total, cmd_buf, branch_idx, preview_mod,
                 row_s.append(f"{RESET}{BG_BLACK}{DIM}{c1 if idx % 2 == 0 else c2}{ch}")
         lines.append(wrap("".join(row_s) + RESET, c1 if r >= mid_rows // 2 else c2))
 
-    nh_logo = "☠" if (tick // 4) % 2 == 0 else "◈"
-    hunter_hdr = fit_plain(f"┌──(NASA Hack {nh_logo})", inner_w)
+    # Compact Kali NetHunter shell: only Codex BD + NetHunter logo inside prompt
+    nh_logo = "☠" if (tick // 4) % 2 == 0 else "🐉"
+    hunter_hdr = fit_plain(f"┌──(Codex BD {nh_logo})", inner_w)
 
     cursor = "_" if (tick // 3) % 2 == 0 else " "
     prompt_head = "└─# "
@@ -343,7 +344,7 @@ def execute_user_command(raw_cmd, state):
     return True
 
 
-def run_nasa_hack():
+def run_codexbd_deck_v8():
     state = {
         "preview_idx": None,
         "branch_idx": 0,
@@ -400,7 +401,7 @@ def run_nasa_hack():
                 sys.stdout.write("\033[2J")
 
             top_c = get_box_color(0, state["color_shift"], state["rainbow_mode"], tick)
-            logos = ["<< NASA Hack >>", "[#] NASA Hack [#]", "◈ NASA Hack ◈"]
+            logos = ["<< Codex BD >>", "[#] Codex BD [#]", "◈ Codex BD ◈"]
             brand_top = logos[(tick // 5) % len(logos)]
             top_line = fit_plain(f"{brand_top} | 01-12 00 branch theme", cols)
             out = [
@@ -429,7 +430,7 @@ def run_nasa_hack():
                         out.append(f"\033[{rp};{box_left}H{blank_b}\033[{rp};{box_left}H{ml}")
 
                 cmd_top = body_top + len(m_lines)
-                c_lines = build_center_console_box(
+                c_lines = build_center_nethunter_box(
                     box_w, cmd_h, state["cmd_buf"], state["branch_idx"],
                     preview_mod, state["color_shift"], state["rainbow_mode"], tick
                 )
@@ -476,7 +477,7 @@ def run_nasa_hack():
 
                 cmd_h = min(avail_h, max(10, int(avail_h * 0.84)))
                 cmd_top = body_top + (avail_h - cmd_h) // 2
-                c_lines = build_center_console_box(
+                c_lines = build_center_nethunter_box(
                     mid_w, cmd_h, state["cmd_buf"], state["branch_idx"],
                     None, state["color_shift"], state["rainbow_mode"], tick
                 )
@@ -490,7 +491,7 @@ def run_nasa_hack():
                 box_w = max(24, min(cols - 2, 44))
                 box_left = max(1, (cols - box_w) // 2 + 1)
                 cmd_h = max(8, avail_h // 2)
-                c_lines = build_center_console_box(
+                c_lines = build_center_nethunter_box(
                     box_w, cmd_h, state["cmd_buf"], state["branch_idx"],
                     None, state["color_shift"], state["rainbow_mode"], tick
                 )
@@ -513,13 +514,13 @@ def run_nasa_hack():
             if preview_mod is not None:
                 f_col = get_box_color(p_idx, state["color_shift"], state["rainbow_mode"], tick)
                 foot_plain = fit_plain(
-                    f" NASA Hack | [{preview_mod['code']}] {preview_mod['title']} | br:{br_name} | 00=ALL",
+                    f" Codex BD | [{preview_mod['code']}] {preview_mod['title']} | br:{br_name} | 00=ALL",
                     cols,
                 )
             else:
                 f_col = get_box_color(0, state["color_shift"], state["rainbow_mode"], tick)
                 foot_plain = fit_plain(
-                    f" NASA Hack | br:{br_name} | 01-12:BOX | 00:ALL | branch | theme | exit",
+                    f" Codex BD | br:{br_name} | 01-12:BOX | 00:ALL | branch | theme | exit",
                     cols,
                 )
 
@@ -536,8 +537,8 @@ def run_nasa_hack():
         termios.tcsetattr(fd, termios.TCSADRAIN, old_attr)
         sys.stdout.write("\033[?7h\033[0m\033[?25h\033[2J\033[H")
         sys.stdout.flush()
-        print("\033[92m[OK] NASA Hack\033[0m")
+        print("\033[92m[OK] Codex BD\033[0m")
 
 
 if __name__ == "__main__":
-    run_nasa_hack()
+    run_codexbd_deck_v8()
