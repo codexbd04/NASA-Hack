@@ -1,6 +1,12 @@
+---
+
+### ৩. `LICENSE`
+GitHub-এ **Add file** -> **Create new file** দিয়ে ফাইলের নাম `LICENSE` লিখে নিচের MIT License অংশটুকু পেস্ট করুন:
+
+```text
 MIT License
 
-Copyright (c) 2026 CODEX - BD
+Copyright (c) 2026 Khokon Talukdar
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
