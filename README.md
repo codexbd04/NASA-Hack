@@ -10,6 +10,6 @@ A cinematic terminal visual deck and multi-module telemetry display built with P
 
 ## Quick Setup & Run
 ```bash
-git clone https://github.com/codex1971/NASA-Hack.git 
+git clone https://github.com/codexbd04/NASA-Hack.git 
 cd NASA-Hack
 python nasa_hack.py
